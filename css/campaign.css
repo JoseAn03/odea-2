@@ -1563,3 +1563,27 @@ button.jarvis-tutor-chip--lesson { cursor: pointer; }
 .torre-dict-pct { margin: 6px 0 2px; font-size: 34px; font-weight: 800; color: #4FC3F7; }
 .torre-original { margin: 8px 0; }
 .torre-original summary { cursor: pointer; color: #b3e5fc; font-size: 13px; }
+
+/* ===== Fútbol de Ian (v0.60.0): la pestaña del Mundo de Ian =====
+   Mismas tarjetas del sistema vivo (garage-*), con acento verde cancha.
+   La pestaña activa se tiñe de verde; el resto hereda el tema del panel. */
+.futbol-tab--active {
+  border-color: #3ED97A; color: #3ED97A;
+  background: linear-gradient(125deg, rgba(62, 217, 122, .14), transparent 60%), var(--campaign-panel);
+}
+.garage-chip--toca-hoy { background: rgba(62, 217, 122, .18); color: #3ED97A; }
+.garage-chip--bloqueada { background: rgba(160, 160, 160, .16); color: var(--campaign-muted); }
+.futbol-routine { border-left: 3px solid rgba(62, 217, 122, .45); }
+.futbol-tip { margin: 6px 0 0; font-size: 13px; color: var(--campaign-muted); }
+.futbol-locked-note { margin: 8px 0 0; font-size: 13px; color: var(--campaign-muted); }
+.futbol-progress-wrap { margin: 4px 0 10px; }
+.futbol-progress {
+  height: 8px; border-radius: 4px; overflow: hidden;
+  background: rgba(255, 255, 255, .08); border: 1px solid var(--campaign-line);
+}
+.futbol-progress-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, #2BB673, #3ED97A);
+  box-shadow: 0 0 8px rgba(62, 217, 122, .55);
+}
+.futbol-progress-text { margin: 6px 0 0; font-size: 12.5px; color: var(--campaign-muted); }

@@ -971,6 +971,38 @@ await run("renderCampaign: el panel real de Operación Confirmación (v0.57.0)",
   };
 });
 
+/* ------------------- Fútbol de Ian (v0.60.0) ------------------- */
+
+const { renderIan } = await cargar("js/ian-ui.js");
+const { ianView } = await cargar("src/ian-state.js");
+const { futbolView } = await cargar("src/futbol-state.js");
+
+await run("renderIan: la pestaña Fútbol abre el plan con sus fases y candados", () => {
+  const root = montar();
+  const hoy = "2026-11-10";
+  renderIan(root, {
+    view: ianView(bundle, hoy),
+    futbol: futbolView(bundle, hoy),
+    onComplete: async () => null,
+    onFutbolComplete: async () => null,
+    onBack() {}
+  });
+  const tabBtn = findBtn(root, "⚽ Fútbol");
+  if (tabBtn) tabBtn.click();
+  const texto = root.textContent;
+  return {
+    pass: !!tabBtn &&
+      texto.includes("Hoy toca") &&
+      texto.includes("Toques del día") &&
+      texto.includes("Tiburones y Pececitos") &&
+      texto.includes("Fase 2 · Protejo y decido") &&
+      texto.includes("se abre con 6 completadas de la fase anterior") &&
+      texto.includes("Revisión del mes") &&
+      texto.includes("¿Protegió la bola con el cuerpo?"),
+    detail: "la pestaña Fútbol del Mundo de Ian pinta el toque diario, las fases con su candado y la lista de la revisión"
+  };
+});
+
 /* ------------------------- el render no escribe nada ---------------------- */
 
 await run("renderizar no escribe el bundle", () => ({

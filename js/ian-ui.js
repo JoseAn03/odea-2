@@ -181,16 +181,170 @@ function makeGroup(state, chapter) {
   return group;
 }
 
+/* ---------------- la pestaña «Fútbol» (v0.60.0) ----------------
+   El plan de fútbol de Ian como sistema vivo: mismas tarjetas del
+   Garaje/Ian vivo, con el acento verde cancha. La persistencia, los
+   relojes y los candados de fase viven en src/futbol-state.js vía el
+   llamador (app.js); este módulo nunca escribe en el almacenamiento. */
+
+function makeTabs(state) {
+  const bar = node("div", "marca-tabs futbol-tabs");
+  const tabs = [
+    { id: "mundo", label: "🏠 El Mundo" },
+    { id: "futbol", label: "⚽ Fútbol" }
+  ];
+  for (const tab of tabs) {
+    const isActive = state.tab === tab.id;
+    const element = button(
+      `marca-tab futbol-tab${isActive ? " marca-tab--active futbol-tab--active" : ""}`,
+      tab.label,
+      () => { state.tab = tab.id; redraw(state.root, state); }
+    );
+    bar.append(element);
+  }
+  return bar;
+}
+
+function futbolCycleText(routine) {
+  if (routine.days === 1) return "Todos los días";
+  if (routine.days === 7) return "Cada semana";
+  if (routine.days === 30) return "Cada mes";
+  return `Cada ${routine.days} días`;
+}
+
+function futbolDueText(routine) {
+  if (routine.state === "sin-registro") return "Todavía no la hacen: jueguen y arranca su reloj";
+  if (routine.state === "vencida") return `Venció hace ${Math.abs(routine.dueIn)} ${Math.abs(routine.dueIn) === 1 ? "día" : "días"}`;
+  if (routine.state === "toca-hoy") return "Toca otra vez hoy";
+  if (routine.dueIn === 1) return "Toca otra vez mañana";
+  return `Toca otra vez en ${routine.dueIn} días`;
+}
+
+function makeFutbolHoy(state, view) {
+  const card = node("section", "garage-week futbol-hoy");
+  card.append(node("h2", "garage-week-title", "⚽ Hoy toca"));
+  if (!view.hoy.length) {
+    card.append(node("p", "garage-week-empty", "Hoy no toca ninguna rutina. ¡A jugar libre!"));
+    return card;
+  }
+  const list = node("ul", "garage-week-list");
+  for (const r of view.hoy) {
+    const item = node("li", "garage-week-item");
+    item.append(
+      node("span", "garage-week-name", r.name),
+      node("span", `garage-chip garage-chip--${r.state}`, r.state === "sin-registro" ? "SIN HACER" : "¡LISTA!")
+    );
+    list.append(item);
+  }
+  card.append(list);
+  return card;
+}
+
+function makeFutbolRoutine(state, routine) {
+  const card = node("article", `garage-mission garage-mission--${routine.state} futbol-routine`);
+  card.dataset.routineId = routine.id;
+  const top = node("div", "garage-mission-top");
+  top.append(
+    node("h3", "garage-mission-title", routine.name),
+    routine.unlocked
+      ? node("span", `garage-chip garage-chip--${routine.state}`, routine.label)
+      : node("span", "garage-chip garage-chip--bloqueada", "🔒 BLOQUEADA")
+  );
+  card.append(top);
+  card.append(node("p", "garage-mission-brief", routine.brief));
+  if (Array.isArray(routine.checklist) && routine.checklist.length) {
+    const list = node("ul", "garage-steps");
+    for (const item of routine.checklist) list.append(node("li", "", item));
+    card.append(list);
+  }
+  if (routine.tip) card.append(node("p", "futbol-tip", `💡 ${routine.tip}`));
+  const meta = [futbolCycleText(routine)];
+  if (routine.lastDate) meta.push(`Última vez: ${fmtDate(routine.lastDate)}`);
+  if (routine.times > 1) meta.push(`${format(routine.times)} veces hecha`);
+  meta.push(futbolDueText(routine));
+  card.append(node("p", "garage-mission-meta", meta.join(" · ")));
+
+  if (!routine.unlocked) {
+    card.append(node("p", "futbol-locked-note", "🔒 Todavía no: esta fase se abre jugando la anterior."));
+    return card;
+  }
+  const doneToday = routine.lastDate && routine.lastDate === state.futbolView.today;
+  if (doneToday) {
+    card.append(node("p", "garage-done", "✓ Hecha hoy"));
+    return card;
+  }
+  const pays = routine.paysNow;
+  const action = button(
+    `campaign-button ${pays ? "campaign-button--primary" : ""} garage-do`,
+    pays
+      ? `¡Ya la hicimos! ✓ · +${format(routine.xp)} XP · +₡${format(routine.coins)}`
+      : "Registrar igual (sin recompensa)",
+    async () => {
+      action.disabled = true;
+      const result = await state.options.onFutbolComplete?.(routine.id);
+      state.message = result || (pays
+        ? { text: `Registrada: +${format(routine.xp)} XP y +₡${format(routine.coins)}.`, kind: "success" }
+        : { text: "Registrada. Todavía no tocaba: sin recompensa, pero su reloj reinició.", kind: "success" });
+      redraw(state.root, state);
+    }
+  );
+  card.append(action);
+  return card;
+}
+
+function makeFutbolPhase(state, phase, view) {
+  const group = node("section", "garage-group futbol-phase");
+  group.append(node("h2", "garage-group-title", phase.title));
+  if (phase.subtitle) group.append(node("p", "garage-group-sub", phase.subtitle));
+  if (phase.id === 1 || phase.id === 2) {
+    const done = view.progress[phase.id] || 0;
+    const nextOpen = view.phases.find((p) => p.id === phase.id + 1)?.unlocked;
+    const wrap = node("div", "futbol-progress-wrap");
+    const bar = node("div", "futbol-progress");
+    const fill = node("div", "futbol-progress-fill");
+    fill.style.width = `${Math.min(100, (done / 6) * 100)}%`;
+    bar.append(fill);
+    wrap.append(bar, node("p", "futbol-progress-text", nextOpen
+      ? `✓ ${format(done)} completadas de esta fase: la siguiente ya está abierta`
+      : `Completadas de esta fase: ${format(done)} / 6 · faltan ${format(Math.max(0, 6 - done))} para abrir la siguiente`));
+    group.append(wrap);
+  }
+  if (!phase.unlocked) {
+    group.append(node("p", "futbol-locked-note",
+      `🔒 Esta fase se abre con 6 completadas de la fase anterior · te faltan ${format(phase.faltan)}`));
+  }
+  for (const r of phase.routines) group.append(makeFutbolRoutine(state, r));
+  return group;
+}
+
+function makeFutbol(state) {
+  const view = state.options.futbol;
+  state.futbolView = view;
+  const layout = node("div", "garage-layout futbol-layout");
+  const rail = node("aside", "garage-rail");
+  rail.append(makeFutbolHoy(state, view));
+  const main = node("div", "garage-main");
+  for (const phase of view.phases) main.append(makeFutbolPhase(state, phase, view));
+  layout.append(rail, main);
+  return layout;
+}
+
 function paint(root, state) {
   const view = state.options.view;
   state.view = view;
   /* La envoltura campaign-shell define las variables del tema (acento,
      panel, líneas): sin ella los botones y tarjetas pierden su fondo. */
   const shell = node("div", "campaign-shell");
-  shell.append(makeHero(state, view), makeSummary(state, view));
+  shell.append(makeHero(state, view), makeTabs(state));
   if (state.message) {
     shell.append(node("p", `campaign-message campaign-message--${state.message.kind || "info"}`, state.message.text));
   }
+  if (state.tab === "futbol" && state.options.futbol) {
+    shell.append(makeFutbol(state));
+    root.replaceChildren(shell);
+    return;
+  }
+  shell.append(makeSummary(state, view));
   const layout = node("div", "garage-layout");
   const rail = node("aside", "garage-rail");
   rail.append(makeWeekCard(state, view));
@@ -205,16 +359,16 @@ function paint(root, state) {
   root.replaceChildren(shell);
 }
 
-export function renderIan(root, { view, onComplete, onBack, onArchive } = {}) {
+export function renderIan(root, { view, futbol, onComplete, onFutbolComplete, onBack, onArchive } = {}) {
   if (!root || typeof root.replaceChildren !== "function") {
     throw new TypeError("renderIan necesita un elemento raíz del DOM.");
   }
   let state = sessions.get(root);
   if (!state) {
-    state = { root, message: null, view: null, options: null };
+    state = { root, message: null, view: null, futbolView: null, options: null, tab: "mundo" };
     sessions.set(root, state);
   }
-  state.options = { view, onComplete, onBack, onArchive };
+  state.options = { view, futbol, onComplete, onFutbolComplete, onBack, onArchive };
   paint(root, state);
   return root;
 }
