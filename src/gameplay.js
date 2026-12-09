@@ -19,6 +19,7 @@ import { PLAY_VERSION, RULES_VERSION } from "./shape.js";
 import { applyCampaignMutation } from "./campaign-state.js";
 import { applyGarageMutation } from "./garage-state.js";
 import { applyIanMutation } from "./ian-state.js";
+import { applyFutbolMutation } from "./futbol-state.js";
 import { applyJarvisMutation } from "./jarvis-state.js";
 import { applyLibretaMutation } from "./libreta-state.js";
 import { applyMarcaMutation } from "./marca-state.js";
@@ -409,6 +410,15 @@ export function applyMutation(draft, mutation, catalog, { at, date } = {}) {
 
   if (mutation && mutation.type === "ian.complete") {
     return applyIanMutation(draft, mutation, { at: atIso, date: dateKey });
+  }
+
+  /* Fútbol de Ian (v0.60.0): la pestaña del Mundo de Ian con el plan
+     de fútbol como sistema vivo — rutinas con reloj en play.ian.futbol
+     y fases que se desbloquean con 6 completadas pagas de la anterior.
+     El reducer (futbol-state) revalida candados y ciclos; la UI nunca
+     manda cantidades. */
+  if (mutation && mutation.type === "futbol.complete") {
+    return applyFutbolMutation(draft, mutation, { at: atIso, date: dateKey });
   }
 
   /* Estudio Neón (v0.44.0): la marca personal viva de Barrio Vida —

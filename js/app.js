@@ -30,6 +30,7 @@ import { campaignStateOf, campaignView } from "../src/campaign-state.js";
 import { CAMPAIGNS, CAMPAIGN_MISSIONS } from "../src/campaigns.js";
 import { garageView } from "../src/garage-state.js";
 import { ianView } from "../src/ian-state.js";
+import { futbolView } from "../src/futbol-state.js";
 import { marcaView } from "../src/marca-state.js";
 import { inglesView, srsSession } from "../src/ingles-state.js";
 import { buildProgressSummary, dailyPlanView, jarvisView } from "../src/jarvis-state.js";
@@ -1626,8 +1627,10 @@ function renderIanPanel() {
   if (!ianOpen || !bundle) return;
   renderIan(els.careerDialog, {
     view: ianView(bundle, gameplayDate().date),
+    futbol: futbolView(bundle, gameplayDate().date),
     onBack: () => closeCampaign(),
     onComplete: (missionId) => saveIanAction({ type: "ian.complete", missionId }),
+    onFutbolComplete: (routineId) => saveIanAction({ type: "futbol.complete", routineId }),
     onArchive: () => {
       closeCampaign();
       closePhone();
@@ -1644,6 +1647,7 @@ async function saveIanAction(mutation) {
     if (result.status !== "applied") {
       const messages = {
         DUPLICATE: "Esa misión ya estaba registrada hoy; no se pagó otra vez.",
+        PHASE_LOCKED: "Esa fase de fútbol todavía está bloqueada: se abre con 6 completadas de la fase anterior.",
         QUOTA_EXCEEDED: "No hay espacio para guardar. Exportá un respaldo y liberá espacio antes de continuar.",
         CONCURRENT_CHANGE: "Otra pestaña cambió el progreso. Revisá el registro antes de volver a intentar."
       };

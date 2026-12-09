@@ -20,6 +20,7 @@ import { campaignRewards } from "./campaign-state.js";
 import { contratoRewards } from "./contrato-state.js";
 import { garageRewards } from "./garage-state.js";
 import { ianRewards } from "./ian-state.js";
+import { futbolRewards } from "./futbol-state.js";
 import { jarvisRewards } from "./jarvis-state.js";
 import { marcaRewards } from "./marca-state.js";
 import { inglesRewards } from "./ingles-state.js";
@@ -238,6 +239,7 @@ export function sourcesFromMigrated(bundle2, catalog = null) {
     contratoRewards: contratoRewards(bundle2),
     garageRewards: garageRewards(bundle2),
     ianRewards: ianRewards(bundle2),
+    futbolRewards: futbolRewards(bundle2),
     jarvisRewards: jarvisRewards(bundle2),
     marcaRewards: marcaRewards(bundle2),
     inglesRewards: inglesRewards(bundle2),
@@ -593,7 +595,11 @@ export function derive(sources, catalog, referenceDate) {
     sumXpWithFrozen(catalog.puente, p.completedPuente, frozen);
   const extraCampaign = sources.campaignRewards || {};
   const garaje = (sources.garageRewards && sources.garageRewards.xp) || 0;
-  const ian = (sources.ianRewards && sources.ianRewards.xp) || 0;
+  /* La pestaña «Fútbol» (v0.60.0) vive dentro del Mundo de Ian: sus
+     registros suman al MISMO componente ian. Un save sin
+     play.ian.futbol deriva 0 y ningún total previo cambia. */
+  const ian = ((sources.ianRewards && sources.ianRewards.xp) || 0) +
+    ((sources.futbolRewards && sources.futbolRewards.xp) || 0);
   /* Estudio Neón (v0.44.0): la marca personal de Barrio Vida, con su
      propio componente y su hogar en el distrito vida. Un save sin
      play.marca deriva 0: ningún total previo cambia. */
@@ -657,6 +663,7 @@ export function derive(sources, catalog, referenceDate) {
     (Object.keys(sources.gods || {}).length * 50) + (extraCampaign.coins || 0) +
     ((sources.garageRewards && sources.garageRewards.coins) || 0) +
     ((sources.ianRewards && sources.ianRewards.coins) || 0) +
+    ((sources.futbolRewards && sources.futbolRewards.coins) || 0) +
     ((sources.marcaRewards && sources.marcaRewards.coins) || 0) +
     ((sources.inglesRewards && sources.inglesRewards.coins) || 0) +
     ((sources.contratoRewards && sources.contratoRewards.coins) || 0) +

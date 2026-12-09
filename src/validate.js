@@ -30,6 +30,7 @@ import { missionOf, PHASE3_SYSTEMS } from "./catalog.js";
 import { campaignProblems } from "./campaign-state.js";
 import { garageProblems } from "./garage-state.js";
 import { ianProblems } from "./ian-state.js";
+import { futbolProblems } from "./futbol-state.js";
 import { jarvisProblems } from "./jarvis-state.js";
 import { libretaProblems } from "./libreta-state.js";
 import { marcaProblems } from "./marca-state.js";
@@ -542,6 +543,7 @@ export function validatePlaySection(bundle2, catalog) {
   problems.push(...campaignProblems(bundle2));
   problems.push(...garageProblems(bundle2));
   problems.push(...ianProblems(bundle2));
+  problems.push(...futbolProblems(bundle2));
   problems.push(...jarvisProblems(bundle2));
   problems.push(...libretaProblems(bundle2));
   problems.push(...marcaProblems(bundle2));
