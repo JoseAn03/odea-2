@@ -384,6 +384,108 @@ export const SHOP_ITEMS = [
         "...DDDDDDDDDDD.."
       ]
     }
+  },
+  /* -------- v0.61.0: SET LEGENDARIO EXO//OPERACIONES (grantOnly) --------
+   * La recompensa merecida de Operación Tablero: presentar
+   * Operaciones ANC al supervisor. Mismo mecanismo que
+   * EXO//AUTÓMATA: price null + grantOnly, solo por el grant de
+   * legendario.claim con la campaña completa. Azul tablero + dorado
+   * de insignia: el uniforme del que presenta su propio producto. */
+  {
+    id: "exo-operaciones", kind: "outfit", name: "Exo Operaciones", price: null, grantOnly: true,
+    pal: { C: "#0B2A4A", H: "#0B2A4A", S, T: "#123E6B", P: "#081E36", Z: "#FFC53D" },
+    gorra: true, tag: "LEGENDARIO · Se gana presentando, no se compra",
+    look: {
+      head: "helmet", face: "normal", torso: "armor", arms: "armor", handKey: "A", legs: "long", overlay: "circuits",
+      pal: {
+        C: "#0B2A4A", c: "#061A30", H: "#0B2A4A", S, s: SS, T: "#123E6B", t: "#FFC53D",
+        U: "#FFF3C4", P: "#081E36", Z: "#FFC53D", z: "#B8860B", A: "#31EBDD", K: "#061A30", W: "#FFFFFF", E: "#FFC53D",
+        ...legsLong("#081E36", "#061A30")
+      }
+    }
+  },
+  {
+    id: "tablero-gt", kind: "vehicle", name: "Tablero GT", price: null, grantOnly: true,
+    spec: { type: "car", w: 54, h: 24, color: "#0B2A4A", techo: "#061A30", luz: "#FFC53D", sombra: "#04101F", stripe: "#FFC53D", spoiler: "#FFC53D", roofW: 16, roofH: 10, wheel: 6 },
+    tag: "LEGENDARIO · Azul tablero, franja dorada de insignia"
+  },
+  {
+    id: "tablero-vivo", kind: "reliquia", name: "Tablero en Vivo", price: null, grantOnly: true,
+    tag: "LEGENDARIO · Reliquia de vitrina",
+    art: {
+      w: 16, h: 16,
+      pal: { D: "#061A30", B: "#123E6B", C: "#31EBDD", G: "#2EE6A8", O: "#FFC53D", W: "#FFFFFF" },
+      rows: [
+        "................",
+        ".DDDDDDDDDDDDDD.",
+        ".DBBBBBBBBBBBBD.",
+        ".DBCC.BGGG.BOOD.",
+        ".DBCC.BGGG.BOOD.",
+        ".DBBBBBBBBBBBBD.",
+        ".DBWWWWWWWWWWBD.",
+        ".DBBBBBBBBBBBBD.",
+        ".DBGG.BCC..BOOD.",
+        ".DBGG.BCC..BOOD.",
+        ".DBBBBBBBBBBBBD.",
+        ".DDDDDDDDDDDDDD.",
+        ".......DD.......",
+        ".....DDDDDD.....",
+        "................",
+        "................"
+      ]
+    }
+  },
+  {
+    id: "sello-belen", kind: "reliquia", name: "Sello de Belén", price: null, grantOnly: true,
+    tag: "LEGENDARIO · Reliquia de vitrina",
+    art: {
+      w: 16, h: 16,
+      pal: { D: "#7A5200", O: "#FFC53D", L: "#FFD166", W: "#FFF3C4", K: "#241A02", B: "#123E6B" },
+      rows: [
+        ".....DDDDDD.....",
+        "...DDOOOOOODD...",
+        "..DOLLLLLLLLOD..",
+        ".DOLLLBBBBLLLOD.",
+        ".DLLLBBBBBBLLLD.",
+        "DLLLLBBWWBBLLLLD",
+        "DLLLLBWWWWBLLLLD",
+        "DLLLLBWWWWBLLLLD",
+        "DLLLLBBWWBBLLLLD",
+        ".DLLLBBBBBBLLLD.",
+        ".DOLLLBBBBLLLOD.",
+        "..DOLLLLLLLLOD..",
+        "...DDOOOOOODD...",
+        ".....DDDDDD.....",
+        "................",
+        "................"
+      ]
+    }
+  },
+  {
+    id: "antena-sjo", kind: "reliquia", name: "Antena SJO", price: null, grantOnly: true,
+    tag: "LEGENDARIO · Reliquia de vitrina",
+    art: {
+      w: 16, h: 16,
+      pal: { D: "#061A30", O: "#FFC53D", L: "#FFD166", C: "#31EBDD", W: "#FFFFFF" },
+      rows: [
+        "..CC........CC..",
+        ".C..C......C..C.",
+        "C....C.WW.C....C",
+        "......WOOOW.....",
+        ".C...WOLLLOW..C.",
+        "..C...WOOOW..C..",
+        "....C..OOO..C...",
+        ".......ODO......",
+        ".......ODO......",
+        ".......ODO......",
+        "......DODOD.....",
+        ".......ODO......",
+        "......OODDOO....",
+        ".....ODDDDDDO...",
+        "....DDDDDDDDD...",
+        "...DDDDDDDDDDD.."
+      ]
+    }
   }
 ];
 

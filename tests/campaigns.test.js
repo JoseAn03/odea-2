@@ -41,7 +41,7 @@ test("partida nueva: cero XP, cero monedas, perfil vacío y campañas listas sin
 });
 
 test("campañas: 96 misiones únicas, 8 capítulos de 6 por ruta y entregables completos", () => {
-  const rutas = Object.entries(CAMPAIGNS).filter(([id]) => !["eventos", "garaje", "academia", "zonaia", "sabiduria", "mundoian", "entrevista", "whatsapp", "ingles"].includes(id));
+  const rutas = Object.entries(CAMPAIGNS).filter(([id]) => !["eventos", "garaje", "academia", "zonaia", "sabiduria", "mundoian", "entrevista", "whatsapp", "operaciones", "ingles"].includes(id));
   const misiones = rutas.flatMap(([, c]) => c.chapters.flatMap((ch) => ch.missions));
   assert.equal(misiones.length, 96);
   assert.equal(new Set(misiones.map((m) => m.id)).size, 96);
@@ -541,4 +541,35 @@ test("whatsapp: Operación Confirmación, 14 misiones en orden y el set EXO//AUT
   const full = campaignView(saved(s), "whatsapp");
   assert.equal(full.done, 14);
   assert.equal(full.rank, "Automatizador de Reservas", "el rango final del evento");
+});
+
+test("operaciones: Operación Tablero, 14 misiones en orden y el set EXO//OPERACIONES", () => {
+  const c = CAMPAIGNS.operaciones;
+  assert.equal(c.name, "Operación Tablero");
+  assert.ok(!c.freeOrder, "secuencial: una semana de preparación, fase por fase");
+  assert.equal(c.districtId, "eventos");
+  assert.deepEqual(c.chapters.map((ch) => ch.missions.length), [3, 3, 3, 3, 2]);
+  const ms = c.chapters.flatMap((ch) => ch.missions);
+  assert.equal(ms.length, 14);
+  assert.equal(ms.reduce((a, m) => a + m.xp, 0), 1020);
+  assert.equal(ms.reduce((a, m) => a + m.coins, 0), 68);
+  assert.equal(ms[0].id, "operaciones-01");
+  assert.equal(ms[0].title, "La apertura en 30 segundos");
+  assert.equal(ms[12].title, "Presentar Operaciones ANC");
+  assert.equal(ms[12].xp, 110);
+  assert.equal(ms[12].coins, 16);
+  assert.equal(ms[13].title, "Seguimiento y reconocimiento");
+  for (const m of ms) {
+    assert.equal(m.campaignId, "operaciones");
+    assert.ok(m.title && m.brief && m.deliverable);
+    assert.equal(m.steps.length, 3);
+  }
+  /* Operación Confirmación queda guardada tal cual, progreso intacto. */
+  assert.equal(CAMPAIGNS.whatsapp.chapters.flatMap((ch) => ch.missions).length, 14);
+  const s = fresh();
+  assert.equal(complete(s, "operaciones-02").error.code, "MISSION_LOCKED", "la semana avanza en orden");
+  for (let i = 1; i <= 14; i++) complete(s, `operaciones-${String(i).padStart(2, "0")}`);
+  const full = campaignView(saved(s), "operaciones");
+  assert.equal(full.done, 14);
+  assert.equal(full.rank, "Presentador de Operaciones ANC", "el rango final del evento");
 });
