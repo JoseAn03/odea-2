@@ -58,6 +58,17 @@ export const LEGENDARY_SETS = Object.freeze({
       "sello-confirmacion",
       "antena-dorada"
     ])
+  }),
+  operaciones: Object.freeze({
+    name: "EXO//OPERACIONES",
+    campaignName: "Operación Tablero",
+    items: Object.freeze([
+      "exo-operaciones",
+      "tablero-gt",
+      "tablero-vivo",
+      "sello-belen",
+      "antena-sjo"
+    ])
   })
   /* Futuro (fuera de alcance de v0.49.0): portar el EXO//ORÁCULO de
      ODEA 1 para la campaña `eventos` (Decision Lab) cuando José lo

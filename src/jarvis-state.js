@@ -1066,7 +1066,7 @@ export function buildProgressSummary(bundle, catalog, today) {
   /* La próxima misión de campaña: primero el evento activo (Operación
      Confirmación) y luego el resto de campañas en su orden del catálogo. */
   let proximaMisionCampana = null;
-  const order = ["whatsapp", ...Object.keys(CAMPAIGNS).filter((id) => id !== "whatsapp")];
+  const order = ["operaciones", ...Object.keys(CAMPAIGNS).filter((id) => id !== "operaciones")];
   for (const id of order) {
     const view = campaignView(bundle, id);
     if (!view) continue;

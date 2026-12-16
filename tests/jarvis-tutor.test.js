@@ -36,10 +36,11 @@ const index = buildTutorIndex(CAMPAIGNS, catalog.daily);
 
 /* ------------------------------ 1. el índice ------------------------------ */
 
-test("tutor-index: el corpus son los 582 documentos reales (414 campañas + 168 diarias)", () => {
-  /* 414 de campañas desde v0.58.0: Operación Confirmación (whatsapp,
-     14) y DESPEGUE (English Center, 58) ya son material real del Tutor. */
-  assert.equal(index.total, 582);
+test("tutor-index: el corpus son los 596 documentos reales (428 campañas + 168 diarias)", () => {
+  /* 428 de campañas desde v0.61.0: Operación Confirmación (whatsapp,
+     14), DESPEGUE (English Center, 58) y Operación Tablero
+     (operaciones, 14) ya son material real del Tutor. */
+  assert.equal(index.total, 596);
 });
 
 test("tutor-index: batería de preguntas reales — la lección esperada es el top-1", () => {

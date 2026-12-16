@@ -130,7 +130,7 @@ test("legendario: las 5 piezas de §6.1 existen, grantOnly y price null", () => 
   for (const id of SET_IDS.slice(2)) {
     assert.ok(shopItem(id).art && shopItem(id).art.rows.length === 16, `${id}: pixel art por código`);
   }
-  assert.deepEqual(Object.keys(LEGENDARY_SETS), ["whatsapp"], "solo whatsapp tiene set en esta fase");
+  assert.deepEqual(Object.keys(LEGENDARY_SETS), ["whatsapp", "operaciones"], "whatsapp y operaciones tienen set legendario");
 });
 
 test("legendario: shop.buy rechaza grantOnly con GRANT_ONLY y equip de reliquia se rechaza", () => {
@@ -260,7 +260,7 @@ test("legendario: owned grantOnly sin grant invalida el save (fail-closed)", () 
 test("legendario: las piezas son invisibles en la grilla de compra y la paridad sin grants es total", () => {
   const shopUi = fs.readFileSync(new URL("../js/shop-ui.js", import.meta.url), "utf8");
   assert.match(shopUi, /!i\.grantOnly/, "renderShop filtra grantOnly de la grilla de compra");
-  assert.equal(SHOP_ITEMS.filter((i) => i.grantOnly).length, 5);
+  assert.equal(SHOP_ITEMS.filter((i) => i.grantOnly).length, 10, "5 de EXO//AUTÓMATA + 5 de EXO//OPERACIONES");
 
   const s = fresh();
   const before = derived(s);

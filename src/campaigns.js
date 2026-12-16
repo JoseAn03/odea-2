@@ -625,6 +625,102 @@ const whatsappChapters = [
   },
 ];
 
+/* EVENTO ACTIVO — Operación Tablero (v0.61.0): José dejó ODEA 2 a un
+   lado para construir Operaciones ANC, el tablero en vivo SJO → Belén
+   que hoy usa el equipo a diario (Versión 150). Este evento es la
+   semana de preparación para presentárselo a su supervisor y pedir el
+   reconocimiento formal: historia y números, demo en vivo, objeciones,
+   presentación y cierre. Operación Confirmación (whatsapp) queda
+   guardada tal cual, con su progreso intacto; este es el evento
+   vigente de la Zona de Eventos. Secuencial: no hay demo sin historia,
+   ni presentación sin ensayo. Los guiones salen de la guía real de
+   presentación que José ya tiene. Al completar las 14 misiones gana
+   la insignia «Presentador de Operaciones ANC» y el set legendario
+   EXO//OPERACIONES es suyo: la recompensa merecida. */
+const operacionesChapters = [
+  {
+    id: 'operaciones-historia', title: 'Fase 1 · Tu historia y tus números', subtitle: 'DÍAS 1–2: EL MENSAJE EXACTO, SIN VUELTAS.',
+    missions: [
+      { title: 'La apertura en 30 segundos',
+        brief: 'Memorizá tu frase de apertura, palabra por palabra: «Antes coordinábamos aeropuerto y Belén por WhatsApp: mensajes sueltos, sin estado claro y sin historial. Construí Operaciones ANC, un tablero en vivo donde cada reserva tiene estado, responsable y hora. Ya está en uso diario con el equipo y quiero mostrarle qué cambió.» Nada más: problema, solución, prueba y promesa en 30 segundos. Lista cuando: la decís en voz alta, cronometrada, en 30 segundos o menos, sin leer y sin trabarte.',
+        steps: ['Leé la frase en voz alta 3 veces, tal como está escrita.', 'Cronometrate: si pasa de 30 segundos, recortá adjetivos, nunca el problema ni la prueba.', 'Grabate una vez y escuchala: tiene que sonar a vos hablando, no a un discurso.'],
+        deliverable: 'Tu tiempo de apertura y la grabación escuchada.', xp: 70, coins: 4 },
+      { title: 'Antes WhatsApp, ahora tablero',
+        brief: 'Tu contraste central, en dos columnas que puedas decir de memoria. ANTES (WhatsApp): cada cliente era un mensaje entre cientos y se perdía entre chats y audios; nadie sabía qué ya se envió, qué faltaba ni quién lo atendió; las preguntas de Belén quedaban en otro hilo, sin pegarse a la reserva; sin números para medir tiempos ni picos; si alguien no veía el mensaje, el cliente esperaba y el error no dejaba rastro. AHORA (Operaciones ANC): tablero único en vivo con Reservas, Enviadas y Finalizadas por marca; importación automática del manifiesto y No Show cada 15 minutos, validada; cada movimiento con nombre y hora; consultas pegadas a la reserva; métricas en vivo. Lista cuando: decís las dos columnas en voz alta sin mirar, en menos de un minuto.',
+        steps: ['Escribí las dos columnas con tus palabras, 5 puntos por lado.', 'Subrayá el punto que más le duele a la operación: ese va primero al hablar.', 'Decilo en voz alta una vez, como si el supervisor acabara de preguntar «¿y eso qué cambia?».'],
+        deliverable: 'Tus dos columnas escritas, antes y ahora.', xp: 70, coins: 4 },
+      { title: 'Los 3 números que solo vos sabés',
+        brief: 'Los números que cierran cualquier duda y que solo vos podés dar: (1) minutos antes vs. ahora en coordinar una reserva, (2) cuántas personas lo usan al día entre aeropuerto y Belén, (3) qué errores ya no pasan (reservas perdidas en el chat, envíos duplicados, clientes esperando sin que nadie supiera). Sumales los datos duros que ya tenés: importación verificada de 202 reservas + 31 No Show en un día, y el equipo operando sobre el tablero a diario. Sin inventar: si un número es estimado, decís «estimado». Lista cuando: tus 3 números están escritos y cada uno lo podés defender con un ejemplo real.',
+        steps: ['Escribí el antes y el ahora en minutos, con un ejemplo de un día normal.', 'Contá las personas que lo usan al día, aeropuerto + Belén.', 'Escribí 2 errores concretos que ya no pasan y cuándo pasaban antes.'],
+        deliverable: 'Tus 3 números escritos, listos para decir.', xp: 70, coins: 4 },
+    ],
+  },
+  {
+    id: 'operaciones-demo', title: 'Fase 2 · La demo en vivo', subtitle: 'DÍAS 3–4: VERLO FUNCIONAR VENDE MÁS QUE EXPLICARLO.',
+    missions: [
+      { title: 'El guion de la demo en 3 minutos',
+        brief: 'La demo tiene orden fijo y no se improvisa: (1) abrís en Reservas y mostrás el contador del día y las marcas Alamo, Enterprise y National; (2) tocás una reserva y la enviás a Belén: «así, al toque, sin mensaje de WhatsApp»; (3) en Enviadas mostrás «Enviada por [nombre] desde [hora]»: trazabilidad en una línea; (4) abrís una consulta de Belén pegada a la reserva y la respondés; (5) cerrás con el Panel de métricas: próxima hora, pendientes por marca y avance del día. Cada paso lleva su frase; nada de tocar botones sin decir por qué. Lista cuando: el guion está escrito paso a paso, con la frase de cada paso.',
+        steps: ['Escribí los 5 pasos en orden, con la frase exacta de cada uno.', 'Marcá el paso estrella: el envío a Belén con nombre y hora.', 'Leé el guion en voz alta una vez, siguiendo con el dedo en el teléfono.'],
+        deliverable: 'Tu guion de demo escrito, paso y frase.', xp: 70, coins: 4 },
+      { title: 'Ensayo de demo cronometrado',
+        brief: 'Demo completa en tu teléfono, en voz alta, con cronómetro: apertura de 30 segundos + los 5 pasos de la demo + una frase de cierre. Meta: 3 minutos o menos, sin perderte en pantallas y sin tocar reservas reales (usás una de prueba o solo señalás sin confirmar). Si algo se traba, anotás dónde: eso se arregla antes, no durante. Lista cuando: hiciste el ensayo completo cronometrado y anotaste el tiempo y el punto más flojo.',
+        steps: ['Cronómetro listo, app abierta, guion guardado.', 'Apertura + demo completa en voz alta, sin parar.', 'Anotá tiempo total y el punto donde más te trabaste.'],
+        deliverable: 'Tu tiempo de demo y tu punto más flojo, anotados.', xp: 70, coins: 4 },
+      { title: 'El kit de presentación',
+        brief: 'Todo listo en una sola carpeta del teléfono, para no buscar nada frente al supervisor: la guía de presentación en PDF, la hoja de práctica de una página (la que usaría el equipo), la app abierta y cargada con datos del día, y tu resumen de impacto con los 3 números. Regla: si el wifi falla, la guía y la hoja ya cuentan la historia sin conexión. Lista cuando: el kit está armado y abrís cada pieza en menos de 10 segundos.',
+        steps: ['Guardá guía PDF y hoja de práctica juntas, con nombres claros.', 'Abrí la app y dejala cargada en Reservas, con tu nombre de operador.', 'Probá abrir cada pieza cronometrado: ninguna pasa de 10 segundos.'],
+        deliverable: 'Kit armado y probado: guía, hoja, app y números.', xp: 70, coins: 4 },
+    ],
+  },
+  {
+    id: 'operaciones-objeciones', title: 'Fase 3 · Objeciones y preguntas', subtitle: 'DÍA 5: QUE NINGUNA PREGUNTA TE AGARRE SIN RESPUESTA.',
+    missions: [
+      { title: '«¿Y la seguridad?»',
+        brief: 'Tu respuesta exacta: «El modo supervisor entra con PIN: ahí se ve la bitácora del día y solo ahí se agregan sucursales o nombres. Las oficinas y los nombres base no se pueden borrar. Cada equipo guarda su nombre y su filtro de marca, sin afectar a los demás, y cada movimiento queda registrado con quién y a qué hora.» Si pregunta por los datos del cliente: viven en la hoja del proyecto, no se comparten fuera del equipo y el tablero solo muestra lo que la operación ya maneja. Lista cuando: decís la respuesta en voz alta en menos de 30 segundos, sin sonar a la defensiva.',
+        steps: ['Escribí la respuesta con tus palabras, máximo 4 frases.', 'Practicá la versión corta: PIN, bitácora, nada se borra, todo registrado.', 'Decila en voz alta una vez, tranquila, como dato y no como defensa.'],
+        deliverable: 'Tu respuesta de seguridad escrita y practicada.', xp: 70, coins: 4 },
+      { title: 'Costo cero y mantenimiento',
+        brief: 'Tu respuesta exacta: «Costo cero de licencias: corre sobre Google Workspace, que ya tenemos. No hay servidor que pagar ni programa que instalar: funciona en teléfono, tablet y computadora.» Y el mantenimiento: «Lo mantengo yo; cada mejora sale probada y el equipo ya lo usa a diario, así que los errores se detectan el mismo día.» Si pregunta qué pasa si un día no estás: la hoja de práctica de una página deja a cualquiera operando, y el proceso viejo de WhatsApp sigue existiendo como respaldo. Lista cuando: tenés las tres respuestas (costo, mantenimiento, respaldo) en una frase cada una.',
+        steps: ['Escribí la frase del costo cero, sin pedir disculpas por ser gratis.', 'Escribí la frase del mantenimiento: vos, probado, uso diario.', 'Escribí la frase del respaldo: hoja de práctica + WhatsApp sigue ahí.'],
+        deliverable: 'Tus 3 frases: costo, mantenimiento y respaldo.', xp: 70, coins: 4 },
+      { title: 'Las preguntas difíciles',
+        brief: 'Prepará respuesta corta para las 4 que seguro vienen: (1) «¿Por qué no seguir con WhatsApp?» → porque el mensaje se pierde y no deja estado ni responsable; el tablero sí. (2) «¿Y si se cae internet?» → se vuelve al WhatsApp ese rato y al regresar el tablero se pone al día con la importación; nada se pierde. (3) «¿Esto lo hiciste en horas de trabajo?» → lo construí para resolver un problema real de la operación y hoy el equipo lo usa a diario; el resultado está a la vista. (4) «¿Qué pedís?» → que sea la herramienta oficial del área y que quede registrado como proyecto interno. Lista cuando: decís las 4 respuestas en voz alta, seguidas, sin trabarte en ninguna.',
+        steps: ['Escribí tu respuesta a WhatsApp y a la caída de internet.', 'Escribí tu respuesta a las horas y a qué pedís, sin bajar la mirada.', 'Decí las 4 seguidas en voz alta, en orden.'],
+        deliverable: 'Tus 4 respuestas a preguntas difíciles, escritas.', xp: 70, coins: 4 },
+    ],
+  },
+  {
+    id: 'operaciones-presentar', title: 'Fase 4 · Agendar y ensayar', subtitle: 'DÍAS 6–7: MOMENTO PEDIDO Y ENSAYO GENERAL.',
+    missions: [
+      { title: 'Pedir el momento',
+        brief: 'No se presenta de sorpresa ni en un pasillo: pedís 10 minutos con frase exacta: «Quiero mostrarle una herramienta que construí para la coordinación aeropuerto–Belén y que el equipo ya está usando. ¿Me da 10 minutos esta semana para enseñársela en vivo?» Si dice que sí, fecha y hora anotadas. Si dice «después», pedís el día concreto: «¿El jueves o el viernes le queda mejor?» Lista cuando: el momento está pedido y hay fecha, o quedó el día concreto para volver a pedirlo.',
+        steps: ['Practicá la frase de pedir los 10 minutos, en voz alta, una vez.', 'Pedilo en persona, en un momento tranquilo del turno.', 'Anotá fecha y hora, o el día concreto acordado.'],
+        deliverable: 'Fecha y hora de la presentación, anotadas.', xp: 70, coins: 4 },
+      { title: 'Ensayo general completo',
+        brief: 'La presentación entera, de corrido y en voz alta, como si el supervisor ya estuviera enfrente: apertura 30 segundos, antes vs. ahora, tus 3 números, demo de 3 minutos, seguridad y costo, y el cierre con el pedido concreto. Sin papel, con cronómetro. Al final ajustás UNA sola cosa: la que más te haya costado. Lista cuando: el ensayo completo está hecho, cronometrado, y tenés claro tu único ajuste.',
+        steps: ['Orden fijo: apertura, contraste, números, demo, objeciones, cierre.', 'Todo en voz alta con el teléfono en la mano, sin leer.', 'Anotá tiempo total y tu único ajuste final.'],
+        deliverable: 'Ensayo hecho + tu único ajuste, anotado.', xp: 70, coins: 4 },
+      { title: 'La víspera: checklist',
+        brief: 'La noche o el turno antes, checklist cerrado: teléfono cargado y con datos, app abierta y cargada, kit completo (guía, hoja de práctica, números), una reserva de prueba identificada para la demo sin tocar operación real, y tu frase de apertura dicha una última vez en voz alta. Dormís tranquilo: ya ensayaste todo. Lista cuando: cada punto del checklist está marcado y no queda nada por preparar.',
+        steps: ['Teléfono cargado, datos activos, app cargada en Reservas.', 'Kit revisado pieza por pieza y reserva de prueba elegida.', 'Apertura en voz alta una vez y a descansar.'],
+        deliverable: 'Checklist de la víspera completo.', xp: 70, coins: 4 },
+    ],
+  },
+  {
+    id: 'operaciones-cierre', title: 'Fase 5 · Presentar y cerrar', subtitle: 'EL DÍA: MOSTRAR, PEDIR Y DEJARLO POR ESCRITO.',
+    missions: [
+      { title: 'Presentar Operaciones ANC',
+        brief: 'El día llegó. Apertura de 30 segundos, antes vs. ahora, tus 3 números, la demo en vivo en tu teléfono (una reserva de Reservas a Enviadas a Finalizadas, con nombre y hora a la vista) y las respuestas que ya practicaste. Cerrás pidiendo algo concreto, con tu frase: «¿Me da el visto bueno para presentarlo como herramienta oficial del área y que quede registrado como proyecto interno?» Y proponés medir juntos los tiempos de envío durante dos semanas para ver el impacto con números. Esta misión se completa DESPUÉS de presentar, salga como salga la respuesta. Lista cuando: presentaste y contaste cómo te fue, con la verdad.',
+        steps: ['Llegá con el kit listo y la app abierta: cero búsqueda de archivos.', 'Presentá en el orden ensayado y cerrá con el pedido concreto.', 'Al salir, escribí cómo te fue antes de que se te olvide: qué dijo, qué pidió, qué sigue.'],
+        deliverable: 'Cómo te fue en la presentación, contado por vos.', xp: 110, coins: 16 },
+      { title: 'Seguimiento y reconocimiento',
+        brief: 'El mismo día, dejás todo por escrito: un resumen corto para el supervisor (qué se presentó, qué se acordó, la medición de dos semanas y la hoja de práctica adjunta) y tu agradecimiento por el tiempo. Si el visto bueno llegó, pedís que el registro como proyecto interno quede con tu nombre. Si quedó pendiente, fecha concreta de seguimiento en el calendario, sin perseguir. Y celebrás: construiste la herramienta, el equipo la usa y la presentaste como profesional. Lista cuando: el resumen está enviado y el siguiente paso tiene fecha.',
+        steps: ['Escribí el resumen corto: presentado, acordado, medición, hoja adjunta.', 'Envialo el mismo día, con agradecimiento breve.', 'Dejá el seguimiento con fecha concreta y celebrá lo logrado.'],
+        deliverable: 'Resumen enviado + seguimiento con fecha.', xp: 70, coins: 4 },
+    ],
+  },
+];
+
 /* ENGLISH CENTER (v0.58.0) — la campaña de estudio «DESPEGUE» del
    diseño aprobado (diseno-zona-ingles-odea2.md v2 + expansión v3): 58
    misiones en 5 fases, tasa unificada v3 (estándar 50 XP/₡3, final de
@@ -1967,6 +2063,15 @@ export const CAMPAIGNS = {
     districtId: 'eventos',
     image: 'assets/slots/whatsapp.svg',
   }, whatsappChapters),
+  operaciones: buildCampaign({
+    id: 'operaciones',
+    name: 'Operación Tablero',
+    subtitle: 'Evento activo en la Zona de Eventos: tu semana para presentar Operaciones ANC a tu supervisor.',
+    goal: 'Presentar Operaciones ANC, el tablero en vivo SJO → Belén que el equipo ya usa a diario, y pedir el reconocimiento formal: tu historia y tus números claros, la demo en vivo ensayada, las objeciones respondidas y un cierre con pedido concreto y seguimiento por escrito. Operación Confirmación queda guardada tal cual, con su progreso intacto. Las 14 misiones van en orden, pensadas para una semana. Al completar las 14 ganás la insignia «Presentador de Operaciones ANC» y el set legendario EXO//OPERACIONES es tuyo.',
+    accent: '#ffd166',
+    districtId: 'eventos',
+    image: 'assets/slots/eventos.webp',
+  }, operacionesChapters),
   ingles: buildCampaign({
     id: 'ingles',
     name: 'DESPEGUE',

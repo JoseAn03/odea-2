@@ -399,9 +399,10 @@ function openDistrict(id) {
   }
   if (id === "eventos") {
     /* La manzana del estadio abre el evento vigente (hoy Operación
-       Confirmación, el proyecto de WhatsApp de José) en el panel de campañas. */
+       Tablero: presentar Operaciones ANC). Operación Confirmación
+       queda guardada tal cual, accesible desde el teléfono. */
     closePhone();
-    openCampaign("whatsapp");
+    openCampaign("operaciones");
     return;
   }
   if (id === "gamer" || id === "empleo") {
@@ -1002,7 +1003,7 @@ function openCampaign(id, inPhone = false) {
   }
   if (city) {
     if (id === "brete") city.focusDistrict("empleo");
-    else if (id === "eventos" || id === "entrevista" || id === "whatsapp") {
+    else if (id === "eventos" || id === "entrevista" || id === "whatsapp" || id === "operaciones") {
       const r = eventosRect();
       city.camera.jumpTo(r.x + r.w / 2, r.y + r.h / 2, city.camera.clampZoom(0.8));
     } else if (id === "academia") {
@@ -2126,7 +2127,7 @@ function showPhoneMissions() {
      quedan fuera a propósito: son los eventos guardados, no el activo
      (hoy el activo es Operación Confirmación). */
   root.append(phoneEl("h4", "phone-screen-group", "Más campañas"));
-  for (const id of ["academia", "zonaia", "sabiduria", "whatsapp", "ingles"]) {
+  for (const id of ["academia", "zonaia", "sabiduria", "operaciones", "whatsapp", "ingles"]) {
     const view = campaignView(bundle, id);
     const button = phoneEl("button", "campaign-phone-route", `${view.name} · ${view.done}/${view.total} · ${view.percent}%`);
     button.type = "button";

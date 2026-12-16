@@ -4,9 +4,9 @@
  * Diseño maestro de Jarvis v2, §3.1: DeepSeek no «sabe» las lecciones
  * de José — el JUEGO busca en su material real y el modelo solo explica
  * los extractos que se le pasan. Este módulo es esa búsqueda: pura,
- * determinista y auditable, sobre los 582 textos que el juego ya trae
- * (414 misiones de `src/campaigns.js` — DESPEGUE y Operación
- * Confirmación sumaron las suyas — + 168 diarias de
+ * determinista y auditable, sobre los 596 textos que el juego ya trae
+ * (428 misiones de `src/campaigns.js` — DESPEGUE, Operación
+ * Confirmación y Operación Tablero sumaron las suyas — + 168 diarias de
  * `data/xp-catalog.json`). Se construye
  * EN MEMORIA, en el dispositivo,
  * la primera vez que se abre el Tutor en la sesión: 0 bytes nuevos de
